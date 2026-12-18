@@ -1,0 +1,200 @@
+{
+  "project": {
+    "brandNameEnglish": "Nandlal Jewellers",
+    "brandNameHindi": "नंदलाल ज्वेलर",
+    "type": "Traditional-meets-Ultra-Luxury 3D E-Commerce Jewellery Website",
+    "targetAudience": "North Indian families and bridal shoppers seeking authentic traditional designs with modern luxury",
+    "aestheticDirection": "Warm North Indian royal heritage boutique (soft pinkish rose-gold & bridal ivory), NOT Western dark mode",
+    "goal": "Blend auspicious traditional borders, interactive Three.js 3D jewelry showcases, live gold/silver rate pricing, and a seamless e-commerce shopping cart experience."
+  },
+  "designSystem": {
+    "theme": "Soft Pinkish Rose-Gold & Bridal Ivory",
+    "colors": {
+      "backgroundPrimary": "#FDF8F5",
+      "backgroundSecondary": "#F7E7E6",
+      "cardSurface": "#FFFBF9",
+      "accentRoseGold": "#B76E79",
+      "accentChampagneGold": "#C89B3C",
+      "headingDeepMaroon": "#5E1924",
+      "textBody": "#4A352E",
+      "borderOrnamental": "rgba(183, 110, 121, 0.35)"
+    },
+    "typography": {
+      "brandAndHeadings": "Cinzel Decorative / Cormorant Garamond",
+      "hindiDisplay": "Rozha One / Noto Serif Devanagari",
+      "bodyAndUI": "Plus Jakarta Sans / DM Sans"
+    },
+    "traditionalDetails": [
+      "Delicate SVG jaali, lotus, and scalloped corner borders",
+      "Mughal/Rajasthani arched category cards",
+      "Subtle rose-gold shimmer hover effects",
+      "Thin-stroke luxury trust icons (BIS 916, 92.5 Silver, Insured Delivery, Lifetime Exchange)"
+    ]
+  },
+  "techStack": {
+    "frontend": [
+      "Semantic HTML5",
+      "Modern CSS3 (Custom Properties, Grid, Flexbox, Glassmorphism, 3D Hover Tilt)",
+      "Vanilla JavaScript (ES6+ Modules)"
+    ],
+    "engine3D": {
+      "library": "Three.js",
+      "features": [
+        "Interactive 3D Royal Ring centerpiece on Home dashboard",
+        "PBR metallic shaders for Rose Gold, Yellow Gold, and Silver",
+        "Floating rose-gold shimmer particles reacting to mouse movement",
+        "360-degree interactive product turntable modal for all 6 categories",
+        "Procedural Three.js geometry fallbacks with ready-to-swap .glb model slots"
+      ]
+    },
+    "ecommerceState": {
+      "storage": "localStorage",
+      "features": [
+        "Dynamic Price Calculation (Weight * Live Rate + Making Charges + 3% GST)",
+        "Shopping Cart Drawer with live subtotal and quantity controls",
+        "Wishlist management",
+        "Promo code support (e.g., SHADI10)",
+        "Checkout modal with Order ID receipt generation"
+      ]
+    },
+    "backendRateUpdater": {
+      "language": "Python",
+      "scriptName": "update_rates.py",
+      "api": "GoldAPI.io (XAU Gold & XAG Silver in INR)",
+      "outputFile": "assets/data/rates.json"
+    }
+  },
+  "navigation": {
+    "style": "Sticky translucent Rose-Gold Ivory navbar",
+    "left": "Nandlal Jewellers (नंदलाल ज्वेलर) royal emblem logo",
+    "center": ["Home", "Products", "Services", "Contact"],
+    "right": [
+      "Live Gold Rate pill",
+      "Search icon",
+      "Wishlist icon",
+      "Shopping Cart icon with live item count badge"
+    ]
+  },
+  "pages": {
+    "homeDashboard": {
+      "title": "Home Page & 3D Luxury Dashboard",
+      "sections": [
+        {
+          "name": "3D Hero Section",
+          "headline": "परंपरा और भव्यता का संगम — Crafted for North Indian Royalty.",
+          "canvas": "Full-featured Three.js interactive 3D royal ring with sparkling gemstone and rose-gold particles",
+          "ctas": [
+            { "label": "Shop Bridal Collection", "style": "rose-gold-filled" },
+            { "label": "Explore in 3D", "style": "maroon-outlined" }
+          ]
+        },
+        {
+          "name": "Live Gold & Silver Rate Dashboard Strip",
+          "dataSource": "assets/data/rates.json",
+          "currency": "INR (₹)",
+          "unit": "per 10g",
+          "rates": ["24K Gold", "22K Gold", "18K Gold", "92.5 Silver"]
+        },
+        {
+          "name": "Shop by Category (Arched Cards)",
+          "categories": ["Necklace", "Ring", "Payal", "Jhumka", "Bajuband", "Nath"]
+        },
+        {
+          "name": "Trust & Heritage Banner",
+          "badges": [
+            "100% BIS 916 Hallmarked",
+            "Certified 92.5 Silver",
+            "Transparent Karatmeter Valuation",
+            "Pan-India Safe Delivery / Store Pickup"
+          ]
+        }
+      ]
+    },
+    "productsCatalog": {
+      "title": "E-Commerce Product Listing & 3D Catalog",
+      "filters": {
+        "metals": ["All", "22K Gold", "18K Gold", "Rose Gold", "92.5 Silver"],
+        "extras": ["Price Slider", "Sort Dropdown"]
+      },
+      "categories": [
+        { "id": "necklace", "name": "Necklace", "hindiLabel": "हार / रानी हार / चोकर" },
+        { "id": "ring", "name": "Ring", "hindiLabel": "अंगूठी / सोलिटेयर व ब्राइडल रिंग" },
+        { "id": "payal", "name": "Payal", "hindiLabel": "पायल / ब्राइडल घुंघरू व बिछिया" },
+        { "id": "jhumka", "name": "Jhumka", "hindiLabel": "झुमका / चाँदबाली" },
+        { "id": "bajuband", "name": "Bajuband", "hindiLabel": "बाजूबंद / ट्रेडिशनल आर्मलेट" },
+        { "id": "nath", "name": "Nath", "hindiLabel": "नथ / ब्राइडल नथुनी व नोज़ पिन" }
+      ],
+      "productCardSchema": {
+        "fields": [
+          "id",
+          "name",
+          "category",
+          "metalType",
+          "purity",
+          "grossWeightGrams",
+          "makingCharges",
+          "gstPercent",
+          "totalCalculatedPriceINR",
+          "stockStatus",
+          "imageSrc",
+          "model3DSrc"
+        ],
+        "actions": [
+          "View in 3D (Three.js 360° Turntable Modal)",
+          "Add to Cart",
+          "Buy Now",
+          "Add to Wishlist"
+        ]
+      }
+    },
+    "services": {
+      "title": "Services & Bridal Concierge",
+      "offerings": [
+        {
+          "name": "Custom Bridal Trousseau Design",
+          "steps": ["Consultation", "3D Preview", "Karigar Handcrafting", "Delivery"]
+        },
+        {
+          "name": "Old Gold Exchange",
+          "details": "Transparent purity testing and instant value deduction on new purchases"
+        },
+        {
+          "name": "Repair, Polishing & Resizing",
+          "details": "Restoring heirloom jewelry to bridal shine"
+        },
+        {
+          "name": "Video Shopping / Home Trial Appointment",
+          "details": "Guided viewing for families preparing for weddings"
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact & Flagship Showroom",
+      "layout": "Split-screen layout with ornate borders",
+      "leftPanel": "Interactive Inquiry / Bridal Appointment Form with validation and confirmation toast",
+      "rightPanel": "Showroom address, phone, WhatsApp direct order/chat button, opening hours, and warm-styled map embed"
+    }
+  },
+  "cartAndCheckout": {
+    "cartDrawer": [
+      "Item thumbnail, purity, and weight specs",
+      "Quantity +/- controls and remove button",
+      "Live Subtotal + 3% GST calculation",
+      "Promo code input (e.g., SHADI10)"
+    ],
+    "checkoutModal": {
+      "fields": ["Customer Name", "Phone Number", "Delivery Address / Store Pickup Toggle"],
+      "paymentOptions": ["UPI", "Card", "Reserve & Pay in Store"],
+      "confirmation": "Order Confirmation Receipt with generated Order ID"
+    }
+  },
+  "outputFiles": [
+    "index.html",
+    "styles.css",
+    "app.js",
+    "scene3d.js",
+    "update_rates.py",
+    ".env.example",
+    "assets/data/rates.json"
+  ]
+}

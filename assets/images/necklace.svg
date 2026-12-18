@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="silkBg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#FFFBF9" />
+      <stop offset="55%" stop-color="#F7E7E6" />
+      <stop offset="100%" stop-color="#ECD3D1" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6E2A8" />
+      <stop offset="45%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#9A7222" />
+    </linearGradient>
+    <linearGradient id="roseGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3D0D4" />
+      <stop offset="50%" stop-color="#B76E79" />
+      <stop offset="100%" stop-color="#7D3E48" />
+    </linearGradient>
+    <radialGradient id="kundanGem" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#FFF4DC" />
+      <stop offset="100%" stop-color="#DFC48D" />
+    </radialGradient>
+    <radialGradient id="rubyGem" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#C94B5E" />
+      <stop offset="55%" stop-color="#7D1829" />
+      <stop offset="100%" stop-color="#450A14" />
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#5E1924" flood-opacity="0.16" />
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#silkBg)" />
+  <ellipse cx="400" cy="430" rx="280" ry="260" fill="rgba(255,255,255,0.45)" />
+
+  <!-- Subtle silk drape waves -->
+  <path d="M0 590 Q240 530 480 610 T800 570 L800 800 L0 800 Z" fill="rgba(183,110,121,0.08)" />
+  <path d="M0 650 Q260 600 520 675 T800 640 L800 800 L0 800 Z" fill="rgba(200,155,60,0.07)" />
+
+  <!-- Layered Rani Haar & Bridal Choker -->
+  <g filter="url(#softShadow)">
+    <!-- Outer Rani Haar Strand -->
+    <path d="M210 140 C190 360, 275 545, 400 560 C525 545, 610 360, 590 140" fill="none" stroke="url(#goldGrad)" stroke-width="10" stroke-linecap="round" />
+    <path d="M225 148 C208 350, 285 520, 400 534 C515 520, 592 350, 575 148" fill="none" stroke="url(#roseGoldGrad)" stroke-width="4" stroke-dasharray="6 9" stroke-linecap="round" />
+
+    <!-- Choker Curve -->
+    <path d="M250 185 C270 295, 330 340, 400 345 C470 340, 530 295, 550 185" fill="none" stroke="url(#goldGrad)" stroke-width="22" stroke-linecap="round" />
+    <path d="M255 190 C275 292, 332 335, 400 340 C468 335, 525 292, 545 190" fill="none" stroke="#5E1924" stroke-width="8" stroke-linecap="round" opacity="0.28" />
+
+    <!-- Choker Kundan Stones -->
+    <g fill="url(#kundanGem)" stroke="url(#goldGrad)" stroke-width="2.5">
+      <circle cx="272" cy="222" r="9" />
+      <circle cx="297" cy="260" r="10" />
+      <circle cx="328" cy="294" r="11" />
+      <circle cx="362" cy="319" r="12" />
+      <circle cx="400" cy="328" r="14" />
+      <circle cx="438" cy="319" r="12" />
+      <circle cx="472" cy="294" r="11" />
+      <circle cx="503" cy="260" r="10" />
+      <circle cx="528" cy="222" r="9" />
+    </g>
+
+    <!-- Choker Pearl Drops -->
+    <g fill="#FFFBF9" stroke="#D9C3B0" stroke-width="1.2">
+      <circle cx="314" cy="317" r="6" />
+      <circle cx="346" cy="341" r="6.5" />
+      <circle cx="378" cy="353" r="7" />
+      <circle cx="400" cy="358" r="8" />
+      <circle cx="422" cy="353" r="7" />
+      <circle cx="454" cy="341" r="6.5" />
+      <circle cx="486" cy="317" r="6" />
+    </g>
+
+    <!-- Side Kundan Beads on Rani Haar -->
+    <g fill="url(#kundanGem)" stroke="url(#goldGrad)" stroke-width="2.5">
+      <circle cx="218" cy="230" r="9" />
+      <circle cx="222" cy="285" r="9.5" />
+      <circle cx="236" cy="342" r="10" />
+      <circle cx="258" cy="396" r="10.5" />
+      <circle cx="290" cy="448" r="11" />
+      <circle cx="332" cy="494" r="11.5" />
+      <circle cx="468" cy="494" r="11.5" />
+      <circle cx="510" cy="448" r="11" />
+      <circle cx="542" cy="396" r="10.5" />
+      <circle cx="564" cy="342" r="10" />
+      <circle cx="578" cy="285" r="9.5" />
+      <circle cx="582" cy="230" r="9" />
+    </g>
+
+    <!-- Grand Royal Pendant -->
+    <g transform="translate(400, 565)">
+      <path d="M0 -42 L34 -12 L42 32 L0 64 L-42 32 L-34 -12 Z" fill="url(#goldGrad)" stroke="#7D5817" stroke-width="2" />
+      <circle cx="0" cy="12" r="26" fill="url(#roseGoldGrad)" stroke="url(#goldGrad)" stroke-width="3" />
+      <polygon points="0,-6 14,12 0,30 -14,12" fill="url(#kundanGem)" stroke="#C89B3C" stroke-width="1.5" />
+      <circle cx="0" cy="-28" r="7" fill="url(#rubyGem)" />
+      <circle cx="-26" cy="10" r="6" fill="url(#rubyGem)" />
+      <circle cx="26" cy="10" r="6" fill="url(#rubyGem)" />
+
+      <!-- Pearl Tassel Fringe -->
+      <circle cx="-26" cy="54" r="6" fill="#FFFBF9" stroke="#D9C3B0" />
+      <circle cx="-13" cy="67" r="6.5" fill="#FFFBF9" stroke="#D9C3B0" />
+      <circle cx="0" cy="76" r="8" fill="#FFFBF9" stroke="#D9C3B0" />
+      <circle cx="13" cy="67" r="6.5" fill="#FFFBF9" stroke="#D9C3B0" />
+      <circle cx="26" cy="54" r="6" fill="#FFFBF9" stroke="#D9C3B0" />
+    </g>
+  </g>
+</svg>

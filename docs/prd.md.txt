@@ -1,0 +1,100 @@
+# Role & Objective
+Act as a Senior Frontend Architect, Indian Luxury Brand Creative Director, and WebGL/Three.js Specialist. Build a breathtaking, **Traditional-meets-Ultra-Luxury E-Commerce Jewellery Website** for **Nandlal Jewellers (नंदलाल ज्वेलर)**, crafted specifically for **North Indian customers** (blending warm royal Indian aesthetics, wedding heritage, and trust—NOT cold Western minimalist dark mode).
+
+The website must feel like stepping into a grand, heritage North Indian bridal palace boutique: warm, auspicious, pinkish rose-gold tones, intricate traditional borders/motifs, interactive **3D jewelry visuals powered by Three.js**, a working **E-Commerce Shopping Cart & Checkout Flow**, and a **Python-backed Live Gold & Silver Rate Dashboard**.
+
+---
+
+# 1. Visual Identity & North Indian Royal Aesthetic
+- **Color Palette (Soft Pinkish Rose-Gold & Bridal Ivory):**
+  - Primary Background: Warm Blush Ivory (`#FDF8F5`) and Soft Petal Rose (`#F7E7E6`)
+  - Secondary / Surface Cards: Pearl Cream (`#FFFBF9`) with subtle Rose-Gold glassmorphism
+  - Primary Accent: Rose Gold (`#B76E79`) and Champagne Gold (`#C89B3C`)
+  - Deep Accent (for Headings & Regal Contrast): Deep Rani Maroon / Royal Sindoor (`#5E1924`) and Warm Antique Bronze (`#4A352E`)
+  - Borders & Dividers: Delicate 1px Rose-Gold borders (`rgba(183, 110, 121, 0.35)`) with subtle traditional **jaali / lotus / scalloped corner motifs** in SVG.
+- **Typography:**
+  - Brand Title & Royal Headings: `Cinzel Decorative` or `Cormorant Garamond` (Google Fonts) paired with clean Hindi/Devanagari support (`Rozha One` or `Noto Serif Devanagari`) for *"नंदलाल ज्वेलर"*.
+  - Body & E-Commerce UI: `Plus Jakarta Sans` or `DM Sans` – crisp and easy to read.
+- **Traditional Luxury Details:**
+  - Subtle ornamental SVG dividers between sections (inspired by Mughal/Rajasthani arches and lotus petals).
+  - Thin-stroke luxury icons for *BIS Hallmarked*, *92.5 Silver*, *Free Insured Delivery*, and *Lifetime Exchange*.
+  - Auspicious subtle hover shimmer (`rose-gold sheen`) on buttons and cards.
+
+---
+
+# 2. Tech Stack & Project Structure
+- **Frontend:** Semantic HTML5, Modern CSS3 (Custom Properties, Grid, Flexbox, Glassmorphism, 3D hover tilt), Vanilla JavaScript (ES6+ Modules).
+- **3D Engine:** **Three.js** for real-time interactive WebGL canvases, PBR metallic Rose-Gold/Yellow-Gold/Silver shaders, and 360° interactive product inspection.
+- **E-Commerce State:** `localStorage`-backed Shopping Cart, Wishlist, and live Price Calculation engine (auto-adjusting estimated jewelry prices based on weight × today's live gold/silver rate + making charges + 3% GST).
+- **Backend Rate Script:** **Python (`update_rates.py`)** using **GoldAPI.io** to fetch live INR rates for Gold (`24K`, `22K`, `18K`) and Silver (`925`) and output to `rates.json` (or sync to Firebase Firestore).
+
+---
+
+# 3. 4-Page Architecture & Navigation
+Sticky translucent Rose-Gold Ivory navigation bar featuring:
+- **Left:** **Nandlal Jewellers (नंदलाल ज्वेलर)** royal emblem logo.
+- **Center:** 4 Core Pages: **Home**, **Products**, **Services**, **Contact**.
+- **Right:** **Live Gold Rate pill**, **Search Icon**, **Wishlist Icon**, and **Shopping Cart Icon with live item badge count**.
+
+## Page 1: Home Page & 3D Luxury Dashboard
+1. **3D Hero Section (Interactive Ring Centerpiece):**
+   - Full-width split or centered hero featuring an interactive **Three.js 3D Royal Ring** (procedural gold/rose-gold band with a sparkling faceted diamond/kundan gem, studio reflections, and floating rose-gold shimmer particles reacting to mouse movement).
+   - Headline: *"परंपरा और भव्यता का संगम — Crafted for North Indian Royalty."*
+   - Dual CTAs: `Shop Bridal Collection` (Rose-Gold filled button) and `Explore in 3D` (maroon-outlined button).
+2. **Live Gold & Silver Rate Dashboard Strip:**
+   - Elegant ornamental card showing today's rates per 10g in `₹ (INR)`: **24K Gold**, **22K Gold**, **18K Gold**, and **92.5 Silver** (fed dynamically by the Python script's `rates.json` / Firestore), plus an "Updated Today" timestamp.
+3. **Shop by Category (Traditional Arched Cards):**
+   - Rounded Mughal-arch image cards for quick access to **Necklaces, Rings, Payal, Jhumkas, Bajuband, and Nath**.
+4. **Trust & Heritage Banner:**
+   - Highlighting *100% BIS 916 Hallmarked*, *Certified 92.5 Silver*, *Transparent Karatmeter Valuation*, and *Pan-India Safe Delivery / Store Pickup*.
+
+## Page 2: E-Commerce Product Listing & 3D Catalog
+Filterable grid with category tabs, Metal filter (**All, 22K Gold, 18K Gold, Rose Gold, 92.5 Silver**), Price slider, and Sort dropdown.
+- **6 Dedicated Jewelry Categories (All with 3D View Support):**
+  1. **Necklace (हार / रानी हार / चोकर)**
+  2. **Ring (अंगूठी / सोलिटेयर व ब्राइडल रिंग)**
+  3. **Payal (पायल / ब्राइडल घुंघरू व सिल्वर बिछिया)**
+  4. **Jhumka (झुमका / चाँदबाली)**
+  5. **Bajuband (बाजूबंद / ट्रेडिशनल आर्मलेट)**
+  6. **Nath (नथ / ब्राइडल नथुनी व नोज़ पिन)**
+- **Every Product Card & Detail Modal includes:**
+  - Product visual with a **"View in 3D" button** that opens an interactive **Three.js 360° Turntable Modal** (custom procedural 3D models matching each category—or `.glb` slots ready to swap in).
+  - Full E-Commerce Price Breakdown: *Gold/Silver Rate (Weight × Live Rate) + Making Charges + 3% GST = Total Price (₹)*.
+  - Metal Purity badge, Gross Weight (grams), and Stock status.
+  - Action Buttons: **`Add to Cart`**, **`Buy Now`**, and **`Wishlist`**.
+
+## Page 3: Services & Bridal Concierge
+1. **Custom Bridal Trousseau Design** (Consultation → 3D Preview → Karigar Handcrafting → Delivery).
+2. **Old Gold Exchange** (100% transparent purity testing & instant value deduction on new purchases).
+3. **Repair, Polishing & Resizing** (Restoring heirloom jewelry to bridal shine).
+4. **Video Shopping / Home Trial Appointment** for families preparing for weddings.
+
+## Page 4: Contact & Flagship Showroom
+- **Split-screen layout with ornate borders:**
+  - Left: Interactive **Inquiry / Bridal Appointment Form** with validation and instant confirmation toast.
+  - Right: Showroom address, phone, WhatsApp direct order/chat button, opening hours, and a warm-styled map embed.
+
+---
+
+# 4. E-Commerce Shopping Cart & Checkout Drawer
+- Slide-out **Cart Drawer** accessible from every page.
+- Features: Item thumbnails, purity & weight specs, quantity `+/-` controls, remove item button, **live Price Subtotal + GST calculation**, **Promo Code input** (e.g., `SHADI10`), and **`Proceed to Checkout`** modal (Customer Name, Phone, Delivery Address / Store Pickup toggle, Payment option: *UPI / Card / Reserve & Pay in Store* — triggering a clean Order Confirmation Receipt with Order ID).
+
+---
+
+# 5. Python Live Rate Updater (`update_rates.py`)
+Create a clean, ready-to-run Python script that:
+- Reads `GOLDAPI_KEY` from `.env`.
+- Calls **GoldAPI.io** for live Gold (`XAU`) and Silver (`XAG`) in `INR`.
+- Converts rates cleanly to **per 10g** and auto-calculates `24K`, `22K (×0.916)`, `18K (×0.750)`, and `925 Silver (×0.925)`.
+- Saves the output to `assets/data/rates.json` so the frontend HTML/JS website can immediately load today's rates and dynamically update every product's price.
+
+---
+
+# Output Files Required
+Generate clean, well-commented, error-free code across:
+1. `index.html` (4-page SPA navigation or linked views, SVG traditional borders, Cart drawer & Checkout modal)
+2. `styles.css` (Soft pinkish rose-gold & bridal ivory theme, ornamental CSS/SVG styling, mobile responsive)
+3. `app.js` (E-commerce catalog, live price breakdown engine, cart/wishlist state in `localStorage`, search/filters, checkout flow)
+4. `scene3d.js` (Three.js hero interactive 3D ring + category-based 3D product turntable modal)
+5. `update_rates.py` & `.env.example` (GoldAPI.io Python script generating `rates.json`)

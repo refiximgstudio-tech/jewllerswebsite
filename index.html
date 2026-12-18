@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nandlal Jewellers | नंदलाल ज्वेलर — Royal North Indian Bridal &amp; Heritage Jewellery</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%235E1924'/%3E%3Cpath d='M24 10L29 20L39 24L29 28L24 38L19 28L9 24L19 20Z' fill='%23C89B3C'/%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Nandlal Jewellers (नंदलाल ज्वेलर) — BIS 916 Hallmarked Gold, Rose Gold, Polki Kundan &amp; 92.5 Silver bridal jewellery crafted for North Indian royalty. Explore in interactive 3D with live gold rates."
+  />
+
+  <!-- Google Fonts: Royal Editorial + Devanagari + Crisp UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Serif+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rozha+One&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Three.js Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Auspicious Top Ticker Bar -->
+  <div class="top-auspicious-bar">
+    <div class="container top-bar-inner">
+      <span>✦ BIS 916 Hallmarked &amp; HUID Certified</span>
+      <span class="top-bar-sep">•</span>
+      <span>Use Code <strong>SHADI10</strong> for 10% Off Making Charges</span>
+      <span class="top-bar-sep hide-mobile">•</span>
+      <span class="hide-mobile">Pan-India Insured Bridal Delivery &amp; Showroom Pickup</span>
+    </div>
+  </div>
+
+  <!-- Sticky Translucent Rose-Gold Ivory Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      <!-- Left: Brand Emblem -->
+      <a href="#home" class="brand-logo" data-route="home" aria-label="Nandlal Jewellers Home">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 3L29 11L39 10L36 19L44 24L36 29L39 38L29 37L24 45L19 37L9 38L12 29L4 24L12 19L9 10L19 11L24 3Z" stroke="currentColor" stroke-width="1.35" fill="rgba(183,110,121,0.08)" />
+            <circle cx="24" cy="24" r="10.5" stroke="#C89B3C" stroke-width="1.2" />
+            <path d="M24 16C26 20 29 22 29 25C29 27.8 26.8 30 24 30C21.2 30 19 27.8 19 25C19 22 22 20 24 16Z" stroke="#5E1924" stroke-width="1.25" fill="rgba(200,155,60,0.2)" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-en">Nandlal Jewellers</span>
+          <span class="brand-hi">नंदलाल ज्वेलर</span>
+        </span>
+      </a>
+
+      <!-- Center: 4 Core Pages -->
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link is-active" data-route="home">Home</a>
+        <a href="#products" class="nav-link" data-route="products">Products</a>
+        <a href="#services" class="nav-link" data-route="services">Services</a>
+        <a href="#contact" class="nav-link" data-route="contact">Contact</a>
+      </nav>
+
+      <!-- Right: Live Rate Pill, Search, Wishlist, Cart -->
+      <div class="nav-actions">
+        <button type="button" class="live-rate-pill" id="nav-rate-pill" title="View Today's Live Gold &amp; Silver Rates">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="rate-pill-label">22K Gold:</span>
+          <strong id="nav-rate-22k">₹75,524</strong>
+          <span class="rate-pill-unit">/10g</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-search-toggle" aria-label="Search Jewellery" title="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn" id="btn-wishlist-open" aria-label="Open Wishlist" title="Wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count" id="wishlist-badge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn icon-btn-cart" id="btn-cart-open" aria-label="Open Shopping Cart" title="Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge-count" id="cart-badge">0</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Search Bar -->
+    <div class="search-drawer" id="search-drawer" hidden>
+      <div class="container search-drawer-inner">
+        <input
+          type="search"
+          id="global-search-input"
+          class="search-input"
+          placeholder="Search bridal har, polki ring, payal, jhumka, bajuband, nath..."
+          aria-label="Search jewelry catalog"
+        />
+        <button type="button" class="btn btn-primary btn-sm" id="btn-search-go">Search Catalog</button>
+        <button type="button" class="btn-ghost-close" id="btn-search-close" aria-label="Close Search">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 4-Page SPA Container -->
+  <main id="app-main">
+    <!-- ==================== PAGE 1: HOME & 3D LUXURY DASHBOARD ==================== -->
+    <section class="page-view is-active" id="view-home" data-page="home">
+      <!-- 1. 3D Hero Section -->
+      <div class="hero-section">
+        <div class="hero-jaali-bg" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="auspicious-tag">
+              <span class="lotus-mini" aria-hidden="true">❀</span>
+              <span>Shahi Bridal Heritage • Est. 1968</span>
+            </div>
+
+            <h1 class="hero-headline">
+              <span class="hindi-hero-line">परंपरा और भव्यता का संगम</span>
+              <span class="english-hero-line">Crafted for North Indian Royalty.</span>
+            </h1>
+
+            <p class="hero-subcopy">
+              Step into a palace of timeless <em>jadau kundan</em>, rose-gold solitaires, and BIS 916 hallmarked heirlooms.
+              Every creation is priced transparently against today's live bullion rates and sculpted for your family's most auspicious moments.
+            </p>
+
+            <div class="hero-ctas">
+              <button type="button" class="btn btn-rose shimmer-btn" data-route="products">
+                Shop Bridal Collection
+              </button>
+              <button type="button" class="btn btn-maroon-outline" id="btn-hero-explore-3d">
+                Explore in 3D
+              </button>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric-item">
+                <strong>58+ Years</strong>
+                <span>Royal Craftsmanship</span>
+              </div>
+              <div class="metric-divider"></div>
+              <div class="metric-item">
+                <strong>100% BIS 916</strong>
+                <span>HUID Hallmarked Gold</span>
+              </div>
+              <div class="metric-divider"></div>
+              <div class="metric-item">
+                <strong>360° WebGL</strong>
+                <span>Interactive Inspection</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Three.js 3D Royal Ring Centerpiece -->
+          <div class="hero-stage-wrapper">
+            <div class="mughal-arch-frame">
+              <div class="arch-corner arch-tl" aria-hidden="true"></div>
+              <div class="arch-corner arch-tr" aria-hidden="true"></div>
+              <div class="arch-corner arch-bl" aria-hidden="true"></div>
+              <div class="arch-corner arch-br" aria-hidden="true"></div>
+
+              <div class="hero-canvas-box">
+                <canvas id="hero-3d-canvas" aria-label="Interactive 3D Royal Bridal Ring"></canvas>
+                <div class="canvas-hint-pill">
+                  <span>✦ Drag to Rotate • Move Cursor for Rose-Gold Shimmer</span>
+                </div>
+              </div>
+
+              <div class="hero-stage-controls">
+                <span class="stage-caption">Shahi Solitaire Ring • 18K Rose Gold</span>
+                <div class="metal-swatches" role="group" aria-label="Preview Hero Ring Metal">
+                  <button type="button" class="swatch-btn is-active" data-hero-metal="rose" title="18K Rose Gold">Rose Gold</button>
+                  <button type="button" class="swatch-btn" data-hero-metal="gold" title="22K Royal Gold">22K Gold</button>
+                  <button type="button" class="swatch-btn" data-hero-metal="silver" title="92.5 Silver">92.5 Silver</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ornamental Lotus Divider -->
+      <div class="ornamental-divider" aria-hidden="true">
+        <svg viewBox="0 0 600 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 16H252M348 16H590" stroke="rgba(183,110,121,0.45)" stroke-width="1" />
+          <circle cx="264" cy="16" r="2.5" fill="#C89B3C" />
+          <circle cx="336" cy="16" r="2.5" fill="#C89B3C" />
+          <path d="M300 4C304 11 312 13 316 16C312 19 304 21 300 28C296 21 288 19 284 16C288 13 296 11 300 4Z" stroke="#B76E79" stroke-width="1.3" fill="rgba(200,155,60,0.18)" />
+          <circle cx="300" cy="16" r="3" fill="#5E1924" />
+        </svg>
+      </div>
+
+      <!-- 2. Live Gold & Silver Rate Dashboard Strip -->
+      <section class="rates-section" id="live-rates-section">
+        <div class="container">
+          <div class="rates-card ornate-card">
+            <div class="rates-header">
+              <div>
+                <span class="section-eyebrow">Live Bullion Desk • Karatmeter Verified</span>
+                <h2 class="section-title-sm">Today's Gold &amp; Silver Rates <span class="hindi-inline">(आज के भाव)</span></h2>
+              </div>
+              <div class="rates-meta">
+                <span class="updated-badge" id="rates-updated-badge">Updated Today</span>
+                <span class="rates-source" id="rates-source-label">INR (₹) per 10 Grams</span>
+              </div>
+            </div>
+
+            <div class="rates-grid">
+              <div class="rate-tile">
+                <div class="rate-purity">24K Gold <small>(999 Fine)</small></div>
+                <div class="rate-value" id="rate-24k">₹82,450</div>
+                <div class="rate-sub">per 10g • Bullion Standard</div>
+              </div>
+              <div class="rate-tile rate-tile-featured">
+                <div class="rate-purity">22K Gold <small>(916 BIS)</small></div>
+                <div class="rate-value" id="rate-22k">₹75,524</div>
+                <div class="rate-sub">per 10g • Bridal Heritage</div>
+              </div>
+              <div class="rate-tile">
+                <div class="rate-purity">18K Gold <small>(750 Rose / Yellow)</small></div>
+                <div class="rate-value" id="rate-18k">₹61,838</div>
+                <div class="rate-sub">per 10g • Solitaire &amp; Diamond</div>
+              </div>
+              <div class="rate-tile">
+                <div class="rate-purity">92.5 Silver <small>(Sterling)</small></div>
+                <div class="rate-value" id="rate-925">₹965</div>
+                <div class="rate-sub">per 10g • Payal &amp; Bichhiya</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Shop by Category (Traditional Arched Cards) -->
+      <section class="categories-section">
+        <div class="container">
+          <div class="section-heading-center">
+            <span class="section-eyebrow">Sajavat • Traditional Silhouettes</span>
+            <h2 class="section-title">Shop by Bridal Category</h2>
+            <p class="section-subtitle">
+              From royal Rani Haars to delicate Ghungroo Payals — explore six heritage collections, each ready for interactive 360° 3D inspection.
+            </p>
+          </div>
+
+          <div class="category-arch-grid">
+            <article class="arch-category-card" data-category-jump="necklace">
+              <div class="arch-image-wrap">
+                <img src="assets/images/necklace-bridal-set.jpg" alt="Bridal 22K Gold &amp; Kundan Necklace" loading="lazy" />
+              </div>
+              <div class="arch-card-body">
+                <h3>Necklace</h3>
+                <p class="hindi-cat">हार / रानी हार / चोकर</p>
+                <span class="arch-cta">Explore Collection →</span>
+              </div>
+            </article>
+
+            <article class="arch-category-card" data-category-jump="ring">
+              <div class="arch-image-wrap">
+                <img src="assets/images/ring.jpg" alt="18K Rose Gold Bridal Ring" loading="lazy" />
+              </div>
+              <div class="arch-card-body">
+                <h3>Ring</h3>
+                <p class="hindi-cat">अंगूठी / सोलिटेयर व ब्राइडल रिंग</p>
+                <span class="arch-cta">Explore Collection →</span>
+              </div>
+            </article>
+
+            <article class="arch-category-card" data-category-jump="payal">
+              <div class="arch-image-wrap">
+                <img src="assets/images/payal.jpg" alt="92.5 Sterling Silver Bridal Payal" loading="lazy" />
+              </div>
+              <div class="arch-card-body">
+                <h3>Payal</h3>
+                <p class="hindi-cat">पायल / ब्राइडल घुंघरू व बिछिया</p>
+                <span class="arch-cta">Explore Collection →</span>
+              </div>
+            </article>
+
+            <article class="arch-category-card" data-category-jump="jhumka">
+              <div class="arch-image-wrap">
+                <img src="assets/images/jhumka.jpg" alt="22K Gold Chandbali Jhumka Earrings" loading="lazy" />
+              </div>
+              <div class="arch-card-body">
+                <h3>Jhumka</h3>
+                <p class="hindi-cat">झुमका / चाँदबाली</p>
+                <span class="arch-cta">Explore Collection →</span>
+              </div>
+            </article>
+
+            <article class="arch-category-card" data-category-jump="bajuband">
+              <div class="arch-image-wrap">
+                <img src="assets/images/bajuband.jpg" alt="Royal Rajasthani Gold Bajuband Armlet" loading="lazy" />
+              </div>
+              <div class="arch-card-body">
+                <h3>Bajuband</h3>
+                <p class="hindi-cat">बाजूबंद / ट्रेडिशनल आर्मलेट</p>
+                <span class="arch-cta">Explore Collection →</span>
+              </div>
+            </article>
+
+            <article class="arch-category-card" data-category-jump="nath">
+              <div class="arch-image-wrap">
+                <img src="assets/images/nath.jpg" alt="Bridal Gold &amp; Pearl Nath" loading="lazy" />
+              </div>
+              <div class="arch-card-body">
+                <h3>Nath</h3>
+                <p class="hindi-cat">नथ / ब्राइडल नथुनी व नोज़ पिन</p>
+                <span class="arch-cta">Explore Collection →</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Bridal Highlights -->
+      <section class="featured-section">
+        <div class="container">
+          <div class="section-heading-split">
+            <div>
+              <span class="section-eyebrow">Shahi Pasand • Curated Treasures</span>
+              <h2 class="section-title">Signature Bridal Masterpieces</h2>
+            </div>
+            <button type="button" class="btn btn-maroon-outline" data-route="products">
+              View All 13 Creations →
+            </button>
+          </div>
+          <div class="products-grid" id="home-featured-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. Trust & Heritage Banner -->
+      <section class="trust-section">
+        <div class="container">
+          <div class="trust-banner ornate-card">
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+                </svg>
+              </span>
+              <h3>100% BIS 916 Hallmarked</h3>
+              <p>Every gold ornament carries laser-etched HUID purity assurance.</p>
+            </div>
+
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <polygon points="12 2 19 8.5 12 22 5 8.5 12 2" />
+                  <line x1="5" y1="8.5" x2="19" y2="8.5" />
+                </svg>
+              </span>
+              <h3>Certified 92.5 Silver</h3>
+              <p>Tarnish-protected sterling silver payals &amp; heirloom gifts.</p>
+            </div>
+
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M9 12l2 2 4-4" />
+                </svg>
+              </span>
+              <h3>Transparent Karatmeter</h3>
+              <p>Live-linked gold rate pricing with itemized making &amp; 3% GST.</p>
+            </div>
+
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="7" width="15" height="10" rx="2" />
+                  <path d="M17 10h3l2 3v4h-5" />
+                  <circle cx="6.5" cy="18.5" r="1.5" />
+                  <circle cx="18.5" cy="18.5" r="1.5" />
+                </svg>
+              </span>
+              <h3>Insured Delivery &amp; Exchange</h3>
+              <p>Tamper-proof pan-India vault shipping &amp; lifetime gold exchange.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== PAGE 2: PRODUCTS & 3D CATALOG ==================== -->
+    <section class="page-view" id="view-products" data-page="products" hidden>
+      <div class="container page-header-block">
+        <span class="section-eyebrow">Royal Trousseau &amp; Daily Elegance</span>
+        <h1 class="page-title">Bridal Jewellery &amp; 3D Catalog</h1>
+        <p class="page-subtitle">
+          Prices update live based on weight × today's bullion rate + craftsmanship charges + 3% GST. Click <strong>View in 3D</strong> on any piece for a 360° interactive turntable.
+        </p>
+      </div>
+
+      <div class="container">
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="catalog-category-tabs" role="tablist" aria-label="Filter by Jewellery Category">
+          <button type="button" class="cat-tab is-active" data-cat="all">All Pieces</button>
+          <button type="button" class="cat-tab" data-cat="necklace">Necklace <span>हार</span></button>
+          <button type="button" class="cat-tab" data-cat="ring">Ring <span>अंगूठी</span></button>
+          <button type="button" class="cat-tab" data-cat="payal">Payal <span>पायल</span></button>
+          <button type="button" class="cat-tab" data-cat="jhumka">Jhumka <span>झुमका</span></button>
+          <button type="button" class="cat-tab" data-cat="bajuband">Bajuband <span>बाजूबंद</span></button>
+          <button type="button" class="cat-tab" data-cat="nath">Nath <span>नथ</span></button>
+        </div>
+
+        <!-- Filter & Sort Bar -->
+        <div class="catalog-toolbar ornate-card">
+          <div class="metal-filter-group" id="metal-filter-group" role="group" aria-label="Filter by Metal Type">
+            <span class="filter-label">Metal:</span>
+            <button type="button" class="metal-pill is-active" data-metal="All">All</button>
+            <button type="button" class="metal-pill" data-metal="22K Gold">22K Gold</button>
+            <button type="button" class="metal-pill" data-metal="18K Gold">18K Gold</button>
+            <button type="button" class="metal-pill" data-metal="Rose Gold">Rose Gold</button>
+            <button type="button" class="metal-pill" data-metal="92.5 Silver">92.5 Silver</button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="price-slider-box">
+              <label for="price-range-slider">Max Budget: <strong id="price-range-label">₹6,00,000</strong></label>
+              <input type="range" id="price-range-slider" min="5000" max="600000" step="5000" value="600000" />
+            </div>
+
+            <div class="sort-select-box">
+              <label for="catalog-sort">Sort:</label>
+              <select id="catalog-sort">
+                <option value="featured">Royal Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="weight-desc">Weight: Heavy Bridal First</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Filter Summary -->
+        <div class="catalog-meta-row">
+          <p id="catalog-results-count">Showing 13 handcrafted pieces</p>
+          <button type="button" class="btn-link-reset" id="btn-reset-filters" hidden>Reset All Filters</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="products-grid" id="catalog-products-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: SERVICES & BRIDAL CONCIERGE ==================== -->
+    <section class="page-view" id="view-services" data-page="services" hidden>
+      <div class="container page-header-block">
+        <span class="section-eyebrow">Shahi Seva • Personalized Patron Care</span>
+        <h1 class="page-title">Services &amp; Bridal Concierge</h1>
+        <p class="page-subtitle">
+          Whether designing an entire wedding trousseau from family heirlooms or arranging a private video showcase for relatives across cities, our master karigars and gemologists stand at your service.
+        </p>
+      </div>
+
+      <div class="container services-grid">
+        <!-- Service 1 -->
+        <article class="service-card ornate-card">
+          <div class="service-badge">01 • Bespoke Bridal</div>
+          <h2>Custom Bridal Trousseau Design</h2>
+          <p>
+            Co-create one-of-a-kind wedding sets matched to your lehenga embroidery, complexion, and family traditions.
+          </p>
+          <ol class="journey-steps">
+            <li><strong>1. Consultation:</strong> Meet our senior bridal stylist with your wedding wardrobe palette.</li>
+            <li><strong>2. 3D Preview:</strong> Inspect proportions and kundan/polki settings in interactive 3D before casting.</li>
+            <li><strong>3. Karigar Handcrafting:</strong> Crafted in Jaipur &amp; Delhi ateliers with BIS 916 hallmarking.</li>
+            <li><strong>4. Delivery:</strong> Insured presentation in velvet heirloom boxes ahead of your auspicious date.</li>
+          </ol>
+          <button type="button" class="btn btn-rose shimmer-btn service-book-btn" data-service-topic="Custom Bridal Trousseau Design">
+            Book Trousseau Consultation
+          </button>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="service-card ornate-card">
+          <div class="service-badge">02 • Zero-Deduction Clarity</div>
+          <h2>Old Gold Exchange</h2>
+          <p>
+            Bring ancestral gold ornaments for non-destructive XRF Karatmeter testing in your presence. Receive 100% prevailing bullion value adjusted immediately toward new bridal purchases.
+          </p>
+          <ul class="service-points">
+            <li>Instant purity readout down to 0.01% accuracy</li>
+            <li>Zero hidden melting or weight loss deductions on 916 gold</li>
+            <li>Full itemized valuation certificate provided</li>
+          </ul>
+          <button type="button" class="btn btn-maroon-outline service-book-btn" data-service-topic="Old Gold Exchange Valuation">
+            Schedule Purity Valuation
+          </button>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="service-card ornate-card">
+          <div class="service-badge">03 • Heirloom Restoration</div>
+          <h2>Repair, Polishing &amp; Resizing</h2>
+          <p>
+            Restore decades-old bridal sets, restring Basra/cultured pearls, tighten loose polki prongs, or resize solitaire rings with ultrasonic rose-gold finishing.
+          </p>
+          <ul class="service-points">
+            <li>Ultrasonic steam cleaning &amp; rose-gold rhodium refresh</li>
+            <li>Meenakari touch-ups &amp; braided dori/tassel replacement</li>
+            <li>Same-day ring resizing at our flagship workshop</li>
+          </ul>
+          <button type="button" class="btn btn-maroon-outline service-book-btn" data-service-topic="Repair, Polishing &amp; Resizing">
+            Request Restoration
+          </button>
+        </article>
+
+        <!-- Service 4 -->
+        <article class="service-card ornate-card">
+          <div class="service-badge">04 • Family Experience</div>
+          <h2>Video Shopping &amp; Home Trial</h2>
+          <p>
+            Involve elders and relatives across India or abroad over HD video calling, or request a private security-escorted home viewing for bridal families in Delhi NCR.
+          </p>
+          <ul class="service-points">
+            <li>Live macro lighting &amp; natural daylight comparison on video</li>
+            <li>Private curated tray selection at your residence</li>
+            <li>Dedicated bridal advisor from selection to wedding day</li>
+          </ul>
+          <button type="button" class="btn btn-rose shimmer-btn service-book-btn" data-service-topic="Video Shopping / Home Trial">
+            Book Video / Home Trial
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: CONTACT & FLAGSHIP SHOWROOM ==================== -->
+    <section class="page-view" id="view-contact" data-page="contact" hidden>
+      <div class="container page-header-block">
+        <span class="section-eyebrow">State Bank Road • Katiya, Bihar 841437</span>
+        <h1 class="page-title">Contact &amp; Flagship Showroom</h1>
+        <p class="page-subtitle">
+          Visit our royal salon for private bridal viewings, or write to us to reserve an auspicious appointment with our master jewellers.
+        </p>
+      </div>
+
+      <div class="container contact-split-grid">
+        <!-- Left: Inquiry / Bridal Appointment Form -->
+        <div class="contact-form-panel ornate-card">
+          <h2>Book a Bridal Appointment or Inquiry</h2>
+          <p class="panel-lead">Our concierge responds within 30 minutes during showroom hours.</p>
+
+          <form id="contact-appointment-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="contact-name">Full Name *</label>
+                <input type="text" id="contact-name" name="name" required placeholder="e.g. Ananya Sharma" />
+              </div>
+              <div class="form-field">
+                <label for="contact-phone">Phone / WhatsApp *</label>
+                <input type="tel" id="contact-phone" name="phone" required placeholder="+91 98110 XXXXX" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="contact-email">Email Address</label>
+                <input type="email" id="contact-email" name="email" placeholder="ananya@example.com" />
+              </div>
+              <div class="form-field">
+                <label for="contact-service">Consultation Type</label>
+                <select id="contact-service" name="service">
+                  <option value="Bridal Showroom Visit">Bridal Showroom Visit</option>
+                  <option value="Custom Bridal Trousseau Design">Custom Bridal Trousseau Design</option>
+                  <option value="Video Shopping / Home Trial">Video Shopping / Home Trial</option>
+                  <option value="Old Gold Exchange Valuation">Old Gold Exchange Valuation</option>
+                  <option value="Repair, Polishing &amp; Resizing">Repair, Polishing &amp; Resizing</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-date">Preferred Date</label>
+              <input type="date" id="contact-date" name="date" />
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Jewellery Interests / Wedding Date Notes *</label>
+              <textarea id="contact-message" name="message" rows="4" required placeholder="Share the pieces you wish to explore (e.g. 22K Kundan Rani Haar, Rose-Gold Solitaire) or preferred time slot..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-rose shimmer-btn btn-full">
+              Confirm Bridal Appointment
+            </button>
+          </form>
+
+          <div class="form-confirmation-box" id="contact-success-box" hidden>
+            <h3>✦ Appointment Request Received</h3>
+            <p id="contact-success-text"></p>
+          </div>
+        </div>
+
+        <!-- Right: Showroom Details & Warm Styled Map -->
+        <div class="contact-info-panel ornate-card">
+          <div class="showroom-header">
+            <span class="section-eyebrow">Flagship Heritage Salon</span>
+            <h2>Nandlal Jewellers — नंदलाल ज्वेलर</h2>
+          </div>
+
+          <ul class="showroom-details-list">
+            <li>
+              <strong>Showroom Address</strong>
+              <span>Purani Sabzi Mandi, Gali, State Bank Road, Kachahria, Katiya, Bihar — 841437</span>
+            </li>
+            <li>
+              <strong>Bridal Concierge &amp; WhatsApp</strong>
+              <span><a href="tel:+916299277327">+91 62992 77327</a></span>
+            </li>
+            <li>
+              <strong>Opening Hours</strong>
+              <span>Open Daily: 10:30 AM – 8:30 PM IST</span>
+            </li>
+          </ul>
+
+          <a
+            href="https://wa.me/916299277327?text=Namaste%20Nandlal%20Jewellers!%20I%20would%20like%20to%20inquire%20about%20your%20Bridal%20Jewellery%20Collection."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp btn-full"
+          >
+            Chat &amp; Order on WhatsApp (+91 62992 77327)
+          </a>
+
+          <!-- Warm-styled Royal Illustrated Map Card -->
+          <div class="warm-map-frame">
+            <iframe
+              title="Nandlal Jewellers Flagship Location Map"
+              class="warm-map-iframe"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Nandlal+Jewellers,+Purani+Sabzi+Mandi,+State+Bank+Road,+Katiya,+Bihar+841437&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+            ></iframe>
+            <a
+              href="https://maps.app.goo.gl/tVpyPm3xtCLaJ5Cj6"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-overlay-badge"
+            >
+              State Bank Road, Katiya, Bihar 841437 • Open in Google Maps ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Royal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-text">
+          <span class="brand-en">Nandlal Jewellers</span>
+          <span class="brand-hi">नंदलाल ज्वेलर</span>
+        </div>
+        <p>
+          Preserving North Indian royal bridal artistry since 1968. Every piece is BIS 916 HUID hallmarked, insured, and transparently valued.
+        </p>
+      </div>
+      <div>
+        <h4>Collections</h4>
+        <ul class="footer-links">
+          <li><a href="#products" data-route="products" data-cat-link="necklace">Bridal Necklaces &amp; Haar</a></li>
+          <li><a href="#products" data-route="products" data-cat-link="ring">Solitaire &amp; Polki Rings</a></li>
+          <li><a href="#products" data-route="products" data-cat-link="jhumka">Jhumka &amp; Chandbali</a></li>
+          <li><a href="#products" data-route="products" data-cat-link="payal">92.5 Silver Payal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Patron Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services" data-route="services">Custom Bridal Trousseau</a></li>
+          <li><a href="#services" data-route="services">Old Gold Exchange</a></li>
+          <li><a href="#services" data-route="services">Video &amp; Home Trial</a></li>
+          <li><a href="#contact" data-route="contact">Flagship Showroom</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 Nandlal Jewellers (नंदलाल ज्वेलर). All Rights Reserved.</span>
+        <span>Rates linked to GoldAPI.io • 3% GST as per Indian Bullion Norms</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OUT SHOPPING CART DRAWER ==================== -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+  <aside class="slide-drawer" id="cart-drawer" aria-label="Shopping Cart" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3>Your Bridal Bag</h3>
+        <span class="drawer-sub" id="cart-drawer-count">0 items selected</span>
+      </div>
+      <button type="button" class="btn-ghost-close" id="btn-cart-close" aria-label="Close Cart">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cart-items-container"></div>
+
+    <div class="drawer-footer">
+      <div class="promo-row">
+        <input type="text" id="promo-code-input" placeholder="Promo code (try SHADI10)" aria-label="Promo code" />
+        <button type="button" class="btn btn-maroon-outline btn-sm" id="btn-apply-promo">Apply</button>
+      </div>
+      <p class="promo-feedback" id="promo-feedback"></p>
+
+      <div class="cart-summary-lines">
+        <div class="summary-line"><span>Subtotal (Gold + Making)</span><strong id="cart-subtotal">₹0</strong></div>
+        <div class="summary-line discount-line" id="cart-discount-row" hidden>
+          <span>Festive Privilege (<span id="cart-promo-name"></span>)</span>
+          <strong id="cart-discount">-₹0</strong>
+        </div>
+        <div class="summary-line"><span>GST (3% Jewellery Tax)</span><strong id="cart-gst">₹0</strong></div>
+        <div class="summary-line summary-total"><span>Total Payable</span><strong id="cart-total">₹0</strong></div>
+      </div>
+
+      <button type="button" class="btn btn-rose shimmer-btn btn-full" id="btn-proceed-checkout">
+        Proceed to Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== WISHLIST DRAWER ==================== -->
+  <aside class="slide-drawer" id="wishlist-drawer" aria-label="Wishlist" hidden>
+    <div class="drawer-header">
+      <div>
+        <h3>Saved Heirloom Wishlist</h3>
+        <span class="drawer-sub" id="wishlist-drawer-count">0 saved pieces</span>
+      </div>
+      <button type="button" class="btn-ghost-close" id="btn-wishlist-close" aria-label="Close Wishlist">&times;</button>
+    </div>
+    <div class="drawer-body" id="wishlist-items-container"></div>
+  </aside>
+
+  <!-- ==================== 3D PRODUCT TURNTABLE MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-3d" role="dialog" aria-modal="true" aria-labelledby="modal-3d-title" hidden>
+    <div class="modal-card modal-3d-card ornate-card">
+      <button type="button" class="modal-close-btn" id="btn-close-3d" aria-label="Close 3D Viewer">&times;</button>
+
+      <div class="modal-3d-layout">
+        <div class="modal-3d-viewport is-image-mode" id="modal-3d-viewport">
+          <img id="modal-3d-image" class="modal-3d-image" src="" alt="" />
+          <div class="viewer-3d-overlay-top" id="viewer-3d-overlay-top">
+            <span class="purity-chip" id="modal-3d-purity">22K BIS 916</span>
+            <span class="weight-chip" id="modal-3d-weight">24.5g</span>
+          </div>
+          <div class="viewer-3d-controls" id="viewer-image-controls">
+            <button type="button" class="viewer-ctrl-btn" id="btn-3d-img-zoom">Zoom In</button>
+            <span class="viewer-drag-hint">Click image to zoom &amp; inspect details</span>
+          </div>
+        </div>
+
+        <div class="modal-3d-details">
+          <span class="section-eyebrow" id="modal-3d-category">Bridal Collection</span>
+          <h2 id="modal-3d-title">Product Name</h2>
+          <p class="hindi-cat" id="modal-3d-hindi"></p>
+          <p class="modal-3d-desc" id="modal-3d-desc"></p>
+
+          <div class="price-breakdown-box">
+            <h4>Transparent Live Price Breakdown</h4>
+            <div class="breakdown-row">
+              <span>Metal Value (<span id="bd-weight">0g</span> × <span id="bd-rate">₹0/g</span>)</span>
+              <strong id="bd-metal-value">₹0</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>Karigar Making Charges</span>
+              <strong id="bd-making">₹0</strong>
+            </div>
+            <div class="breakdown-row">
+              <span>GST (3%)</span>
+              <strong id="bd-gst">₹0</strong>
+            </div>
+            <div class="breakdown-row breakdown-total">
+              <span>Estimated Total (INR)</span>
+              <strong id="bd-total">₹0</strong>
+            </div>
+          </div>
+
+          <div class="modal-3d-meta">
+            <span id="modal-3d-stock" class="stock-pill">In Stock</span>
+            <span class="hallmark-pill">BIS Hallmarked &amp; Insured</span>
+          </div>
+
+          <div class="modal-3d-actions">
+            <button type="button" class="btn btn-rose shimmer-btn" id="modal-3d-add-cart">Add to Cart</button>
+            <button type="button" class="btn btn-maroon-outline" id="modal-3d-buy-now">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT & ORDER CONFIRMATION MODAL ==================== -->
+  <div class="modal-backdrop" id="modal-checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title" hidden>
+    <div class="modal-card modal-checkout-card ornate-card">
+      <button type="button" class="modal-close-btn" id="btn-close-checkout" aria-label="Close Checkout">&times;</button>
+
+      <!-- Step 1: Checkout Form -->
+      <div id="checkout-form-view">
+        <span class="section-eyebrow">Nandlal Jewellers • Secure Bridal Checkout</span>
+        <h2 id="checkout-modal-title">Complete Your Order</h2>
+
+        <form id="checkout-form" novalidate>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="co-name">Customer Full Name *</label>
+              <input type="text" id="co-name" required placeholder="e.g. Priya Malhotra" />
+            </div>
+            <div class="form-field">
+              <label for="co-phone">Mobile Number *</label>
+              <input type="tel" id="co-phone" required placeholder="+91 98XXX XXXXX" />
+            </div>
+          </div>
+
+          <div class="fulfillment-toggle" role="radiogroup" aria-label="Delivery Method">
+            <label class="toggle-card">
+              <input type="radio" name="fulfillment" value="delivery" checked />
+              <span>
+                <strong>Insured Pan-India Delivery</strong>
+                <small>Armored vault courier with OTP handover</small>
+              </span>
+            </label>
+            <label class="toggle-card">
+              <input type="radio" name="fulfillment" value="pickup" />
+              <span>
+                <strong>Flagship Showroom Pickup</strong>
+                <small>Collect at State Bank Road, Katiya, Bihar 841437</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="form-field" id="co-address-group">
+            <label for="co-address">Delivery Address &amp; PIN Code *</label>
+            <textarea id="co-address" rows="2" placeholder="House/Flat No., Street, City, State &amp; PIN Code"></textarea>
+          </div>
+
+          <div class="payment-options">
+            <span class="filter-label">Payment Method:</span>
+            <div class="payment-pills">
+              <label class="pay-pill">
+                <input type="radio" name="paymentMethod" value="UPI (GPay / PhonePe / BHIM)" checked />
+                <span>UPI</span>
+              </label>
+              <label class="pay-pill">
+                <input type="radio" name="paymentMethod" value="Credit / Debit Card" />
+                <span>Card</span>
+              </label>
+              <label class="pay-pill">
+                <input type="radio" name="paymentMethod" value="Reserve &amp; Pay in Store" />
+                <span>Reserve &amp; Pay in Store</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="checkout-order-mini" id="checkout-order-mini"></div>
+
+          <button type="submit" class="btn btn-rose shimmer-btn btn-full">
+            Confirm Order &amp; Generate Receipt
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Order Confirmation Receipt -->
+      <div id="checkout-receipt-view" hidden>
+        <div class="receipt-seal">✦ Shubh Vivah Confirmation ✦</div>
+        <h2>Thank You for Choosing Nandlal Jewellers</h2>
+        <p class="receipt-subtitle">Your BIS Hallmarked order has been confirmed and logged with our concierge desk.</p>
+
+        <div class="receipt-box">
+          <div class="receipt-row"><span>Order ID</span><strong id="rc-order-id">NJ-2026-0000</strong></div>
+          <div class="receipt-row"><span>Patron Name</span><strong id="rc-name">—</strong></div>
+          <div class="receipt-row"><span>Fulfillment</span><strong id="rc-fulfillment">—</strong></div>
+          <div class="receipt-row"><span>Payment Mode</span><strong id="rc-payment">—</strong></div>
+          <div class="receipt-row"><span>Items Ordered</span><strong id="rc-items-summary">—</strong></div>
+          <div class="receipt-row receipt-total"><span>Total Amount (Incl. 3% GST)</span><strong id="rc-total">₹0</strong></div>
+        </div>
+
+        <div class="receipt-actions">
+          <button type="button" class="btn btn-maroon-outline" onclick="window.print()">Print Receipt</button>
+          <button type="button" class="btn btn-rose shimmer-btn" id="btn-receipt-done">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- ES6 Modules -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
