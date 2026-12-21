@@ -995,10 +995,19 @@ function setupEventListeners() {
   // Mobile Menu Toggle
   const mobileBtn = document.getElementById("btn-mobile-menu");
   const mainNav = document.getElementById("main-nav");
+  const closeMobileMenu = () => {
+    if (mainNav) mainNav.classList.remove("is-open");
+    if (mobileBtn) mobileBtn.setAttribute("aria-expanded", "false");
+  };
   if (mobileBtn && mainNav) {
     mobileBtn.addEventListener("click", () => {
       const expanded = mainNav.classList.toggle("is-open");
       mobileBtn.setAttribute("aria-expanded", String(expanded));
+    });
+    document.addEventListener("click", (e) => {
+      if (mainNav.classList.contains("is-open") && !e.target.closest("#site-header")) {
+        closeMobileMenu();
+      }
     });
   }
 
@@ -1032,6 +1041,7 @@ function setupEventListeners() {
 
   document.getElementById("btn-search-toggle")?.addEventListener("click", () => {
     if (!searchDrawer) return;
+    closeMobileMenu();
     searchDrawer.hidden = !searchDrawer.hidden;
     if (!searchDrawer.hidden && searchInput) searchInput.focus();
   });
@@ -1210,6 +1220,10 @@ function setupEventListeners() {
     showToast(`Order ${orderId} confirmed! Shubh Vivah blessings from Nandlal Jewellers.`);
   });
 
+  document.getElementById("btn-print-receipt")?.addEventListener("click", () => {
+    window.print();
+  });
+
   document.getElementById("btn-receipt-done")?.addEventListener("click", () => {
     closeCheckoutModal();
     navigateTo("home");
@@ -1246,6 +1260,7 @@ function setupEventListeners() {
       closeAllDrawers();
       close3DModal();
       closeCheckoutModal();
+      closeMobileMenu();
     }
   });
 }

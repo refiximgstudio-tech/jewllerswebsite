@@ -59,8 +59,8 @@ def fetch_metal_price_inr(symbol: str, api_key: str) -> dict[str, Any]:
     with urlopen(request, timeout=15) as response:
         payload = json.loads(response.read().decode("utf-8"))
 
-    if "price" not in payload:
-        raise ValueError(f"Unexpected GoldAPI response for {symbol}: {payload}")
+    if "price" not in payload or not isinstance(payload["price"], (int, float)):
+        raise ValueError(f"Unexpected GoldAPI response for {symbol}")
     return payload
 
 
@@ -120,7 +120,7 @@ def main() -> int:
     try:
         gold_payload = fetch_metal_price_inr("XAU", api_key)
         silver_payload = fetch_metal_price_inr("XAG", api_key)
-    except (HTTPError, URLError, TimeoutError, ValueError) as exc:
+    except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
         print(f"Failed to fetch live rates from GoldAPI.io: {exc}", file=sys.stderr)
         return 2
 

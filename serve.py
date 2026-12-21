@@ -1,8 +1,7 @@
 """
 Nandlal Jewellers (नंदलाल ज्वेलर) — Local Development Server
-Binds dual-stack (IPv4 + IPv6) with automatic port fallback (default 8080)
-and proper ES-module MIME types so http://localhost:8080/ and http://127.0.0.1:8080/
-start cleanly on Windows without address-in-use crashes.
+Binds loopback (IPv4/IPv6) with automatic port fallback (default 8080),
+proper ES-module MIME types, dotfile/directory blocking, and security headers.
 """
 
 from __future__ import annotations
@@ -13,12 +12,32 @@ import socket
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 DEFAULT_PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
 ROOT_DIR = Path(__file__).resolve().parent
 
+BLOCKED_PREFIXES = ("__pycache__", "docs")
+BLOCKED_FILES = {"serve.py", "update_rates.py", "LICENSE"}
+
+CONTENT_SECURITY_POLICY = "; ".join([
+    "default-src 'self'",
+    "script-src 'self' https://cdn.jsdelivr.net 'sha256-7HAzeTQbdi4IbDPYbn9oaMmg288/HD1abs7r9XD3R8s='",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com",
+    "img-src 'self' data: https:",
+    "connect-src 'self' https://cdn.jsdelivr.net",
+    "frame-src https://maps.google.com https://www.google.com",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "frame-ancestors 'none'",
+])
+
 
 class JewelleryHTTPHandler(SimpleHTTPRequestHandler):
+    server_version = "NandlalDev"
+    sys_version = ""
+
     extensions_map = {
         **SimpleHTTPRequestHandler.extensions_map,
         ".js": "application/javascript; charset=utf-8",
@@ -32,6 +51,45 @@ class JewelleryHTTPHandler(SimpleHTTPRequestHandler):
         ".jpg": "image/jpeg",
         ".jpeg": "image/jpeg",
     }
+
+    def end_headers(self) -> None:
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+        self.send_header("Content-Security-Policy", CONTENT_SECURITY_POLICY)
+        super().end_headers()
+
+    def _is_blocked_path(self, raw_path: str) -> bool:
+        clean_path = unquote(urlsplit(raw_path).path)
+        parts = [p for p in clean_path.split("/") if p]
+        if not parts:
+            return False
+        if any(part.startswith(".") or part == ".." for part in parts):
+            return True
+        if parts[0] in BLOCKED_PREFIXES:
+            return True
+        if len(parts) == 1 and parts[0] in BLOCKED_FILES:
+            return True
+        if clean_path.lower().endswith((".py", ".pyc", ".env")):
+            return True
+        return False
+
+    def do_GET(self) -> None:
+        if self._is_blocked_path(self.path):
+            self.send_error(404, "File not found")
+            return
+        super().do_GET()
+
+    def do_HEAD(self) -> None:
+        if self._is_blocked_path(self.path):
+            self.send_error(404, "File not found")
+            return
+        super().do_HEAD()
+
+    def list_directory(self, path: str):
+        self.send_error(403, "Directory listing is disabled")
+        return None
 
 
 class DualStackServer(ThreadingHTTPServer):
@@ -50,7 +108,7 @@ class IPv4Server(ThreadingHTTPServer):
 
 def bind_server(port: int, handler) -> ThreadingHTTPServer:
     try:
-        return DualStackServer(("::", port), handler)
+        return DualStackServer(("::1", port), handler)
     except OSError as exc:
         if exc.errno in (errno.EADDRINUSE, 10048, 98):
             raise
@@ -78,7 +136,7 @@ def main() -> None:
 
     if chosen_port != DEFAULT_PORT:
         print(f"Port {DEFAULT_PORT} is already in use; started on port {chosen_port} instead.")
-    print("Nandlal Jewellers server running:")
+    print("Nandlal Jewellers server running (loopback only):")
     print(f"  -> http://localhost:{chosen_port}/")
     print(f"  -> http://127.0.0.1:{chosen_port}/")
     sys.stdout.flush()
